@@ -26,7 +26,7 @@ entity.removeComponent(AmbientLight);
 
 ## 限制
 
-- 启用时把原生灯光挂到实体的 `Transform.object3D` 下；禁用时卸下；销毁时会 `dispose`。
+- 启用时把原生灯光挂到实体的 `Transform.object3D` 下；禁用时移除；销毁时会 `dispose`。
 - `enabled` 只是用户开关，和实体是否在层级中激活无关；两边都为 true 组件才会运行。
 - 构造时不会调用生命周期，实体进入层级后才开始激活。
 - 不要直接调用 `destroy()`，由 `entity.removeComponent(AmbientLight)` 调用。
