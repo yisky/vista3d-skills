@@ -1,23 +1,16 @@
-# vista3d-skills
+# vista3d skills
 
-vista3d 的配套 Cursor Skill。与 MCP 服务分开维护：MCP 提供可检索事实，本仓库提供调用顺序与禁止项。
+[中文](./README.zh-CN.md)
 
-## 安装
+Agent Skills for the vista3d SDK. One skill per public type that has an article. Each skill must stand alone for usage.
 
-克隆到 Cursor 能加载的目录（仓库根必须是 `SKILL.md`）：
+## Layout
 
-```bash
-git clone https://github.com/yisky/vista3d-skills.git ~/.cursor/skills/vista3d
+```text
+skills/<skill-name>/SKILL.md
 ```
 
-Windows：
+- Directory name equals the skill `name` in frontmatter
+- Do not put a lone `SKILL.md` at the `skills/` root
 
-```bash
-git clone https://github.com/yisky/vista3d-skills.git %USERPROFILE%\.cursor\skills\vista3d
-```
-
-某个业务项目内：
-
-```bash
-git clone https://github.com/yisky/vista3d-skills.git .cursor/skills/vista3d
-```
+Load this directory as the agent's skill root (for example Cursor pointing at `skills/`).
