@@ -26,7 +26,7 @@ entity.removeComponent(PointLightHelper);
 
 - 必须和 `PointLight` 挂在同一实体上；缺少该灯时 `addComponent` 会抛错。
 - 卸灯之前要先卸本辅助；对灯调用 `removeComponent` 会抛错。
-- 在灯的局部位置画单位球；不表示衰减距离。
+- 在灯的局部位置画半径 `size`（默认 `1`）的球；不表示衰减距离。
 - 颜色和位置跟随灯的 `PROPERTY_CHANGED`。
 - 不可拾取；`raycast` 恒返回 `undefined`。
 - 实体上必须先有 `PointLight`；构造时就会建图形。

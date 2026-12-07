@@ -48,4 +48,5 @@ engine.dispose();
 - 不要直接 `new Engine`。
 - 设置了 `renderer.canvas` 时，`renderer.viewport` 会被忽略。
 - `maxFps` ≤ 0 表示不限帧率。
+- `renderer.shadowMap.transmitted` 默认 `false`，开启后允许透射阴影。
 - `dispose()` 会释放引擎并释放 WebGPU 渲染器。
