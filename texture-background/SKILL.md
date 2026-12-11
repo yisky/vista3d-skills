@@ -19,7 +19,7 @@ import { BackgroundType, Scene } from '@vista3d/core';
 const scene = new Scene(engine, {
     background: {
         type: BackgroundType.TEXTURE,
-        params: { map: { url } }
+        map: { url }
     }
 });
 ```
@@ -27,7 +27,7 @@ const scene = new Scene(engine, {
 ## 限制
 
 - 支持 equirectangular 纹理与 cube map，通过 three.js 的 `Scene.background` 生效。
-- 由 `Scene` 按 `SceneParams.background` 的 `type = BackgroundType.TEXTURE` 创建，`params` 是 `TextureBackgroundParams`。
+- 由 `Scene` 按 `SceneParams.background` 的 `type = BackgroundType.TEXTURE` 创建；`TextureBackgroundParams` 字段与 `type` 写在同一对象上。
 - `map` 支持三种形式：`Texture` / `CubeTexture` 实例直接使用；`{ url: string, decode?, mapping? }` 异步加载 equirectangular；`{ url: string[] }`（6 面）异步加载 cube map，此时 `mapping` 被忽略。
 - URL 形式异步加载，没有完成回调。
 - `decode` 默认 `'LDR'`；`mapping` 默认 `EquirectangularReflectionMapping`。

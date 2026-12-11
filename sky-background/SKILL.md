@@ -23,7 +23,7 @@ const scene = new Scene(engine, {
 
 ## 限制
 
-- 由 `Scene` 按 `SceneParams.background` 的 `type = BackgroundType.SKY` 创建，`params` 是 `SkyBackgroundParams`。
+- 由 `Scene` 按 `SceneParams.background` 的 `type = BackgroundType.SKY` 创建；`SkyBackgroundParams` 字段与 `type` 写在同一对象上。
 - 构造把 `ProceduralSky` 挂到 `scene.rootEntity`。`dispose` 卸掉。
 - `setProperties` 转到天空组件。字段与 `ProceduralSkyParams` 相同。
 - `dispose` 之后 `getSky` 返回 `undefined`，`setProperties` 不做事。
