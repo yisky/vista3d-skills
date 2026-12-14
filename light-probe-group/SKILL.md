@@ -2,15 +2,15 @@
 name: light-probe-group
 description: >
   Bake position-dependent diffuse GI with a 3D LightProbeGroup.
-  Use when adding a grid of irradiance probes to a scene, rebaking after resizing the volume, or setting overlap priority.
-  适用于给场景添加三维光照探针网格、调整体积后重烘焙、或设置重叠优先级时。
+  Use when adding a grid of irradiance probes, rebaking after resize, baking from another Scene, or setting overlap priority.
+  适用于给场景添加三维光照探针网格、调整体积后重烘焙、从另一场景采光、或设置重叠优先级时。
 ---
 
 # LightProbeGroup
 
 ## 何时用
 
-要在场景里铺一组三维 irradiance probe、把位置相关的漫反射 GI 烘焙进场景时，用 `LightProbeGroup`。
+要在场景里铺一组三维 irradiance probe、把位置相关的漫反射 GI 烘焙进场景（可采构造场景或另一 `Scene`）时，用 `LightProbeGroup`。
 
 ## 最小示例
 
@@ -24,7 +24,8 @@ group.dispose();
 ## 限制
 
 - 不是 ECS 组件：用 `new LightProbeGroup(scene, params)` 创建，然后 `bake()`，最后 `dispose()`；不要用 `addComponent`。
-- 构造只创建原生网格与调试 helper，不会烘焙；`bake()` 才捕获光照，再次 `bake()` 会原地重烘焙。
+- 构造只创建原生网格与调试 helper，加进构造场景的 `Scene.native`，不会烘焙。`bake()` / `bake(options)` 采构造场景；`bake(scene)` / `bake(scene, options)` 采传入的 `Scene`。renderer 始终是构造场景的 engine。再次 `bake` 会原地重烘焙。
+- `bake` 会临时把捕获场景的 `native.matrixWorldAutoUpdate` 设为 `true` 再还原；捕获场景不是构造场景时，两边都会开关。
 - 修改 `width` / `height` / `depth` 后需要再次 `bake()`；probe 数量在构造时固定，要改密度只能重建 group。
 - 体积以 `position` 为中心，每个 probe 位于所在 cell 的中心。
 - WebGPU 使用 `LightProbeGrid`，WebGL 使用 `LightProbeGridWebGL`。
