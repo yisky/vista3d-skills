@@ -25,7 +25,7 @@ group.dispose();
 
 - 不是 ECS 组件：用 `new LightProbeGroup(scene, params)` 创建，然后 `bake()`，最后 `dispose()`；不要用 `addComponent`。
 - 构造只创建原生网格与调试 helper，加进构造场景的 `Scene.native`，不会烘焙。`bake()` / `bake(options)` 采构造场景；`bake(scene)` / `bake(scene, options)` 采传入的 `Scene`。renderer 始终是构造场景的 engine。再次 `bake` 会原地重烘焙。
-- `bake` 会临时把捕获场景的 `native.matrixWorldAutoUpdate` 设为 `true` 再还原；捕获场景不是构造场景时，两边都会开关。
+- `bake` 会临时把捕获场景的 `native.matrixWorldAutoUpdate` 设为 `true` 再还原。
 - 修改 `width` / `height` / `depth` 后需要再次 `bake()`；probe 数量在构造时固定，要改密度只能重建 group。
 - 体积以 `position` 为中心，每个 probe 位于所在 cell 的中心。
 - WebGPU 使用 `LightProbeGrid`，WebGL 使用 `LightProbeGridWebGL`。
