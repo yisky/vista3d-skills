@@ -32,7 +32,7 @@ const textureRef = await engine.resourceManager.loadTexture(url);
 - `maxIdleMemoryBytes` 默认 256 MiB；`idleManagedBytes` 超过它时会安排后续帧回收。
 - `errorCacheTTL` 默认 `10000` ms，`idleRecycleBatchSize` 默认 `2`，`idleRecycleTimeBudgetMs` 默认 `1.0` ms，`maxIdleLifetimeMs` 默认 `60000` ms。
 - `totalManagedBytes` 是已注册资源总量，`idleManagedBytes` 是空闲缓存总量，`memoryStats` 返回两者的细分快照。
-- `loadTexture` 对同一 URL 在资源池内共享；颜色贴图使用 `SRGBColorSpace`；同一文件不要同时当颜色贴图和数据贴图；需要不同采样器或色彩空间时不要修改共享纹理。
+- `loadTexture` / `loadHDRTexture` 对同一 URL 且同一组 `LoadTextureParams` 在资源池内共享，不统一设置 `SRGBColorSpace`。不同属性是不同资源；属性在加载时传入，不要事后改池内对象。`loadLUT` / `loadGLTF` 使用独立缓存键，不会和 `loadTexture` 撞同一 URL。
 - 使用 Draco / KTX2 / meshopt 的 glTF，要在 `loadGLTF` 前调用 `setDRACOLoader` / `await setKTX2Loader` / `setMeshoptDecoder`；不用则跳过。
 - `loadAudio` 返回 `AudioBuffer`；`loadFile` 返回 `string | ArrayBuffer`。
 - `createMaterialResource(material, textureRefs = [], cloneTexture = true)` 手动创建材质资源引用，`textureRefs` 是被绑定的纹理引用。
