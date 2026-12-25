@@ -35,4 +35,5 @@ const root = await scene.loadGLTF(url);
 - `cloneMaterial(name)` 克隆指定名字的材质并重定向所有使用它的 mesh；重复调用返回已有 clone；找不到时返回 `undefined`。
 - `restoreMaterial(name)` 恢复共享材质并 dispose clone；没有 clone 时 no-op。
 - `replaceAllMaterials(material)` 替换所有 mesh 的材质；`revertAllMaterials()` 按构造时记录的名字恢复。
+- `replaceMeshMaterial(meshName, material)` 替换所有 `mesh.name` 等于 `meshName` 的 mesh；不接管材质；找不到 no-op。`revertMeshMaterial(meshName)` 按构造时记录的名字恢复那些 mesh，有 `cloneMaterial` 克隆则优先；找不到或没记录 no-op。
 - 继承 `Renderer` 的 `renderOrder` 默认 `RenderOrder.NORMAL`、`queryMask` 默认 `QueryMask.NONE`；`queryMask` 不设置就不参与 `Scene.pick` / `Scene.boxSelect`。
