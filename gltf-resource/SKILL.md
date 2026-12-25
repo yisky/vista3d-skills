@@ -29,6 +29,6 @@ const glTFRef = await engine.resourceManager.loadGLTF(url);
 - `nativeObject` 返回场景根 `scene`。
 - `scene` 是公开只读的 `THREE.Group`；`animations` 是公开只读的 `AnimationClip[]`。
 - `idleMemoryUsage` 用 `includeDependencies=true` 聚合估算，因为空闲时 GLTF 仍通过 `subRefs` 锁定完整依赖链。
-- `getMaterials()` 返回去重后的全部原生材质。
+- `getMaterials()` 返回去重后的全部原生材质。WebGPU 下是 Node 类型（`material.isNodeMaterial`），不要按经典 PBR 类做 `instanceof`；WebGL 仍是经典材质。
 - `getMaterial(name)` 返回第一个名字匹配的材质，找不到返回 `undefined`。
 - `findMaterials(predicate)` 返回所有满足条件的材质。
